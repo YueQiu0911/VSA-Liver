@@ -1,0 +1,26 @@
+# Stage 1 -- vessel segmentation config (MSD).
+# Hyper-parameters follow paper Sec. 3.1.
+
+model:
+  name: VesselNet
+  in_channels: 1
+  base_ch: 32
+  depth: 4
+
+data:
+  root: data/
+  dataset: MSD          # MSD | LiVS
+  patch_size: [96, 96, 96]
+  split_ratio: 0.8      # 8:2 train/test
+
+train:
+  epochs: 100
+  batch_size: 2
+  optimizer: adam
+  lr: 1.0e-3
+
+loss:
+  reg: bce_dice         # L_reg: intensity classification + overlap
+  lambda_b: 1.0         # L_Bound weight
+  lambda_t: 1.0         # L_Topo weight
+  tau: 1.0              # boundary-term concentration

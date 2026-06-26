@@ -1,0 +1,26 @@
+# Stage 2 -- Couinaud segmentation config (MSD8).
+# The TriDConv + VAST vessel modules are frozen; SAS priors drive a point/voxel
+# backbone (e.g. ASG-PVN / PointNet2Plus) jointly trained here.
+
+model:
+  name: CouinaudNet
+  vessel_feat_dim: 32     # channels of the frozen vascular skeleton feature
+  num_classes: 8          # eight Couinaud segments
+  num_samples: 2048       # SAS topological points
+  backbone: ASG-PVN       # baseline point/voxel backbone (Tab. 2)
+
+sas:
+  tau: 1.0                # Gumbel-Softmax temperature (Eq. 5)
+
+data:
+  root: data/
+  dataset: MSD8
+  num_points: 8192
+  split_ratio: 0.8
+
+train:
+  epochs: 100
+  batch_size: 1
+  optimizer: adam
+  lr: 1.0e-3
+  vessel_ckpt: checkpoints/vesselnet.pth   # frozen Stage-1 weights
